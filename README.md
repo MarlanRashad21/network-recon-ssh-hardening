@@ -13,8 +13,12 @@ This project demonstrates network reconnaissance, service enumeration, security 
 ## 1. Network Reconnaissance
 Configured both virtual machines on a host-only network and verified connectivity using ICMP ping requests. Successful responses with 0% packet loss confirmed communication between the two machines.
 
+![Network Connectivity](00-network-connectivity.png)
+
 ## 2. Service Enumeration
 Performed an initial Nmap service detection scan followed by a comprehensive scan of all 65,535 TCP ports.
+
+![Initial Nmap Scan](01-initial-nmap-scan.png)
 
 **Findings:**
 - Target host was active and reachable.
@@ -24,6 +28,8 @@ Performed an initial Nmap service detection scan followed by a comprehensive sca
 
 ## 3. SSH Security Assessment
 Reviewed the effective SSH server configuration to identify opportunities for security hardening.
+
+![SSH Baseline](03-ssh-baseline-configuration.png)
 
 | Configuration | Initial Setting |
 |---|---|
@@ -37,6 +43,8 @@ The assessment identified opportunities to restrict privileged remote access and
 ## 4. Security Hardening
 Modified the SSH configuration file located at `/etc/ssh/sshd_config`.
 
+![SSH Hardening](04-ssh-hardening-validation.png)
+
 | Configuration | Before | After |
 |---|---|---|
 | PermitRootLogin | without-password | no |
@@ -46,6 +54,10 @@ These changes disabled direct root authentication over SSH and reduced the numbe
 
 ## 5. Remediation Validation
 Validated the updated SSH configuration for syntax errors before restarting the SSH service.
+
+![Remediation Validation](04-ssh-hardening-validation.png)
+
+![Connection Validation](05-ssh-connection-validation.png)
 
 Confirmed the updated configuration settings and verified the server's ED25519 host key fingerprint using SHA-256.
 
